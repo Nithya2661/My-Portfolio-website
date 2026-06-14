@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Visualization Tool - Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Hamburger Button -->
+    <button id="menu-toggle" class="hamburger" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Side Drawer Menu -->
+    <nav id="side-menu" class="side-menu">
+        <div class="menu-header">
+            <h3>VizTool</h3>
+            <button id="close-menu" class="close-btn">&times;</button>
+        </div>
+        <ul>
+            <li><a href="index.html">Portfolio Home</a></li>
+            <li><a href="projects.html">← Back to Projects</a></li>
+        </ul>
+    </nav>
+
+    <!-- Viz Tool Content -->
+    <section class="viz-section">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h1 class="section-title" style="margin: 0;">Interactive Data Viz Tool</h1>
+                <a href="projects.html" class="project-btn">← Back to Portfolio</a>
+            </div>
+
+            <!-- Controls -->
+            <div style="background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); padding: 2rem; border-radius: 20px; margin-bottom: 3rem;">
+                <h3 style="color: var(--neon-blue); margin-bottom: 1.5rem;">Chart Controls</h3>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+                    <select id="chartType" style="background: var(--glass-bg); border: 1px solid var(--glass-border); padding: 0.8rem; border-radius: 10px; color: var(--text-primary);">
+                        <option value="bar">Bar Chart</option>
+                        <option value="line">Line Chart</option>
+                        <option value="pie">Pie Chart</option>
+                        <option value="doughnut">Doughnut</option>
+                    </select>
+                    <select id="dataset" style="background: var(--glass-bg); border: 1px solid var(--glass-border); padding: 0.8rem; border-radius: 10px; color: var(--text-primary);">
+                        <option value="sales">Sales Data</option>
+                        <option value="users">User Growth</option>
+                        <option value="traffic">Website Traffic</option>
+                    </select>
+                    <button id="updateChart" class="project-btn" style="padding: 0.8rem 2rem;">Update Chart</button>
+                </div>
+            </div>
+
+            <!-- Compact Main Charts -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                <div style="background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); padding: 1.5rem; border-radius: 15px;">
+                    <h4 style="color: var(--neon-blue); margin-bottom: 1rem; font-size: 1.1rem;">Primary Viz</h4>
+                    <canvas id="mainChart" height="120" style="max-height: 180px;"></canvas>
+                </div>
+                <div style="background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); padding: 1.5rem; border-radius: 15px;">
+                    <h4 style="color: var(--neon-blue); margin-bottom: 1rem; font-size: 1.1rem;">Summary</h4>
+                    <canvas id="summaryChart" height="120" style="max-height: 180px;"></canvas>
+                </div>
+            </div>
+
+            <!-- Compact Additional Charts -->
+            <div class="charts-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                <div style="background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); padding: 1.2rem; border-radius: 12px;">
+                    <h5 style="color: var(--neon-blue); margin-bottom: 0.75rem; font-size: 1rem;">Region Sales</h5>
+                    <canvas id="regionChart" height="100" style="max-height: 140px;"></canvas>
+                </div>
+                <div style="background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); padding: 1.2rem; border-radius: 12px;">
+                    <h5 style="color: var(--neon-blue); margin-bottom: 0.75rem; font-size: 1rem;">Trend</h5>
+                    <canvas id="trendChart" height="100" style="max-height: 140px;"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let mainChart, summaryChart, regionChart, trendChart;
+
+        // Sample datasets
+        const datasets = {
+            sales: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                data: [12000, 19000, 15000, 24000, 28000, 32000],
+                summary: [45, 32, 23]
+            },
+            users: {
+                labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                data: [1200, 1800, 2500, 3400],
+                summary: [65, 25, 10]
+            },
+            traffic: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+                data: [450, 620, 580, 710, 890, 650],
+                summary: [30, 25, 20, 15, 10]
+            }
+        };
+
+        function createCharts(type = 'bar') {
+            const data = datasets.sales; // default
+
+            // Main chart
+            if (mainChart) mainChart.destroy();
+            const mainCtx = document.getElementById('mainChart').getContext('2d');
+            mainChart = new Chart(mainCtx, {
+                type: type,
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        label: 'Value',
+                        data: data.data,
+                        backgroundColor: type === 'pie' || type === 'doughnut' ? ['#00d4ff', '#8b00ff', '#ff00ff', '#4ade80', '#f59e0b', '#ef4444'] : 'rgba(0,212,255,0.6)',
+                        borderColor: '#00d4ff',
+                        borderWidth: 2
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // Summary pie
+            if (summaryChart) summaryChart.destroy();
+            const summaryCtx = document.getElementById('summaryChart').getContext('2d');
+            summaryChart = new Chart(summaryCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Cat1', 'Cat2', 'Cat3'],
+                    datasets: [{ data: data.summary, backgroundColor: ['#4ade80', '#00d4ff', '#f59e0b'] }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            // Static region chart
+            if (regionChart) regionChart.destroy();
+            const regionCtx = document.getElementById('regionChart').getContext('2d');
+            regionChart = new Chart(regionCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['North', 'South', 'East', 'West'],
+                    datasets: [{ label: 'Sales', data: [5000, 7000, 6000, 9000], backgroundColor: '#8b00ff' }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+
+            // Trend line
+            if (trendChart) trendChart.destroy();
+            const trendCtx = document.getElementById('trendChart').getContext('2d');
+            trendChart = new Chart(trendCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                    datasets: [{ label: 'Trend', data: [100, 120, 180, 220], borderColor: '#ff00ff', fill: true }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+        }
+
+        // Menu
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menu-toggle');
+            const sideMenu = document.getElementById('side-menu');
+            const closeMenu = document.getElementById('close-menu');
+            
+            menuToggle.addEventListener('click', () => sideMenu.classList.toggle('active'));
+            closeMenu.addEventListener('click', () => sideMenu.classList.remove('active'));
+
+            // Init charts
+            createCharts();
+
+            // Controls
+            document.getElementById('updateChart').addEventListener('click', function() {
+                const type = document.getElementById('chartType').value;
+                const datasetKey = document.getElementById('dataset').value;
+                createCharts(type);
+            });
+        });
+    </script>
+</body>
+</html>

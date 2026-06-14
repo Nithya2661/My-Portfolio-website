@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Personal Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Hamburger Button -->
+    <button id="menu-toggle" class="hamburger" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Side Drawer Menu -->
+    <nav id="side-menu" class="side-menu">
+        <div class="menu-header">
+            <h3>Menu</h3>
+            <button id="close-menu" class="close-btn">&times;</button>
+        </div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="projects.html" class="active">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Projects Content -->
+    <section class="projects-section">
+        <div class="container">
+            <h1 class="section-title">Projects</h1>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="card-overlay"></div>
+                    <h3>Mini AI Assistant</h3>
+                    <p>It is based on voice & text performs task like opening websites & ai-based queries.</p>
+                    <a href="https://github.com/Nithya2661/mini-ai-assistant" class="project-btn">Live Demo</a>
+                </div>
+                <div class="project-card">
+                    <div class="card-overlay"></div>
+                    <h3>E-Commerce Dashboard</h3>
+                    <p>Real-time dashboard with charts, analytics, and responsive design for modern e-commerce management.</p>
+                    <a href="ecommerce-dashboard.html" class="project-btn">Live Demo</a>
+                </div>
+                <div class="project-card">
+                    <div class="card-overlay"></div>
+                    <h3>Mobile App Landing</h3>
+                    <p>Mobile-first landing page with parallax scrolling, animations, and conversion-focused design.</p>
+                    <a href="mobile-app-landing.html" class="project-btn">Live Demo</a>
+                </div>
+                <div class="project-card">
+                    <div class="card-overlay"></div>
+                    <h3>Stop Watch</h3>
+                    <p>time-measuring tool used to record elapsed time with high accuracy, commonly used in sports and experiments.</p>
+                    <a href="file:///C:/Users/user/Downloads/myprojects/stop%20watch/index.html" class="project-btn">Live Demo</a>
+                </div>
+                <div class="project-card">
+                    <div class="card-overlay"></div>
+                    <h3>Neon Digital Clock</h3>
+                    <p>displays the current time, helping us manage daily activities and maintain schedules..</p>
+                    <a href="file:///C:/Users/user/Downloads/myprojects/clock/index.html" class="project-btn">Live Demo</a>
+                </div>
+                <div class="project-card">
+                    <div class="card-overlay"></div>
+                    <h3>Quizz Nova AI</h3>
+                    <p>intelligent quiz-based application that generates and evaluates questions using artificial intelligence for smart learning.</p>
+                    <a href="file:///C:/Users/user/Downloads/myprojects/aiquizz/index.html" class="project-btn">Live Demo</a>
+                </div>
+                <div class="project-card">
+                    <div class="card-overlay"></div>
+                    <h5>To-Do list</h5>
+                    <p>A modern and responsive To-Do List web app to organize daily tasks, boost productivity.</p>
+                    <a href="file:///C:/Users/user/Downloads/myprojects/to-do%20app/index.html" class="project-btn">Live Demo</a>
+                </div>
+                <div class="project-card">
+                    <div class="card-overlay"></div>
+                    <h3>Data Visualization Tool</h3>
+                    <p>Interactive charts and graphs using D3.js with smooth transitions and responsive layout.</p>
+                    <a href="data-viz-tool.html" class="project-btn">Live Demo</a>
+                </div>
+                <div class="project-card">
+                    <div class="card-overlay"></div>
+                    <h4>Calcnova</h4>
+                    <p>A responsive calculator project designed with quick mathematical operations</p>
+                    <a href="file:///C:/Users/user/Downloads/myprojects/calculator/index.html" class="project-btn">Live Demo</a>
+                </div>
+            </div>
+            
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menu-toggle');
+            const sideMenu = document.getElementById('side-menu');
+            const closeMenu = document.getElementById('close-menu');
+
+
+
+            // Menu
+            menuToggle.addEventListener('click', () => {
+                sideMenu.classList.toggle('active');
+            });
+            closeMenu.addEventListener('click', () => {
+                sideMenu.classList.remove('active');
+            });
+            sideMenu.addEventListener('click', (e) => {
+                if (e.target === sideMenu) sideMenu.classList.remove('active');
+            });
+
+
+
+            // Card hover enhancements
+            document.querySelectorAll('.project-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-20px) scale(1.02)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+

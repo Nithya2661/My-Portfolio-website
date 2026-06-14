@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Dashboard - Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Hamburger Button -->
+    <button id="menu-toggle" class="hamburger" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Side Drawer Menu -->
+    <nav id="side-menu" class="side-menu">
+        <div class="menu-header">
+            <h3>Menu</h3>
+            <button id="close-menu" class="close-btn">&times;</button>
+        </div>
+        <ul>
+            <li><a href="index.html">Portfolio Home</a></li>
+            <li><a href="projects.html">← Back to Projects</a></li>
+        </ul>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <section class="dashboard-section">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h1 class="section-title" style="margin: 0;">E-Commerce Dashboard</h1>
+                <a href="projects.html" class="project-btn">← Back to Portfolio</a>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+                <div class="stat-card" style="background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); padding: 2rem; border-radius: 20px; text-align: center;">
+                    <h3 style="color: var(--neon-blue); margin-bottom: 1rem;">Total Revenue</h3>
+                    <div class="stat-value" style="font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem;">$127,430</div>
+                    <div style="color: #4ade80;">+12.5% from last month</div>
+                </div>
+                <div class="stat-card" style="background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); padding: 2rem; border-radius: 20px; text-align: center;">
+                    <h3 style="color: var(--neon-blue); margin-bottom: 1rem;">Total Orders</h3>
+                    <div class="stat-value" style="font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem; color: #f59e0b;">2,847</div>
+                    <div style="color: #4ade80;">+8.3% ↑</div>
+                </div>
+                <div class="stat-card" style="background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); padding: 2rem; border-radius: 20px; text-align: center;">
+                    <h3 style="color: var(--neon-blue); margin-bottom: 1rem;">Active Users</h3>
+                    <div class="stat-value" style="font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem;">14,230</div>
+                    <div style="color: #ef4444;">-2.1% ↓</div>
+                </div>
+                <div class="stat-card" style="background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); padding: 2rem; border-radius: 20px; text-align: center;">
+                    <h3 style="color: var(--neon-blue); margin-bottom: 1rem;">Conversion Rate</h3>
+                    <div class="stat-value" style="font-size: 2.5rem; font-weight: 700; margin-bottom: 0.5rem;">3.47%</div>
+                    <div style="color: #4ade80;">+0.4% ↑</div>
+                </div>
+            </div>
+
+            <!-- Compact Charts Row -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+                <!-- Revenue Chart -->
+                <div style="background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); padding: 1.5rem; border-radius: 15px;">
+                    <h4 style="color: var(--neon-blue); margin-bottom: 1rem; font-size: 1.1rem;">Revenue Trend</h4>
+                    <canvas id="revenueChart" height="80" style="max-height: 200px;"></canvas>
+                </div>
+                <!-- User Growth -->
+                <div style="background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); padding: 1.5rem; border-radius: 15px;">
+                    <h4 style="color: var(--neon-blue); margin-bottom: 1rem; font-size: 1.1rem;">Users</h4>
+                    <canvas id="userChart" height="80" style="max-height: 200px;"></canvas>
+                </div>
+            </div>
+
+            <!-- Compact Recent Orders -->
+            <div style="background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); padding: 1.5rem; border-radius: 15px;">
+                <h4 style="color: var(--neon-blue); margin-bottom: 1rem; font-size: 1.1rem;">Recent Orders</h4>
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+                        <thead>
+                            <tr style="background: rgba(0,212,255,0.05);">
+                                <th style="padding: 0.75rem 0.5rem; text-align: left; border-bottom: 1px solid var(--glass-border);">ID</th>
+                                <th style="padding: 0.75rem 0.5rem; text-align: left; border-bottom: 1px solid var(--glass-border);">Customer</th>
+                                <th style="padding: 0.75rem 0.5rem; text-align: center; border-bottom: 1px solid var(--glass-border);">Amt</th>
+                                <th style="padding: 0.75rem 0.5rem; text-align: center; border-bottom: 1px solid var(--glass-border);">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 0.75rem 0.5rem; border-bottom: 1px solid var(--glass-border);">#1247</td>
+                                <td style="padding: 0.75rem 0.5rem; border-bottom: 1px solid var(--glass-border);">John Doe</td>
+                                <td style="padding: 0.75rem 0.5rem; border-bottom: 1px solid var(--glass-border); text-align: center;">$89</td>
+                                <td style="padding: 0.75rem 0.5rem; border-bottom: 1px solid var(--glass-border); text-align: center;"><span style="background: #4ade80; color: white; padding: 0.2rem 0.5rem; border-radius: 12px; font-size: 0.75rem;">Shipped</span></td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 0.75rem 0.5rem;">#1246</td>
+                                <td style="padding: 0.75rem 0.5rem;">Jane Smith</td>
+                                <td style="padding: 0.75rem 0.5rem; text-align: center;">$235</td>
+                                <td style="padding: 0.75rem 0.5rem; text-align: center;"><span style="background: #f59e0b; color: white; padding: 0.2rem 0.5rem; border-radius: 12px; font-size: 0.75rem;">Pending</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Menu functionality (same as portfolio)
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menu-toggle');
+            const sideMenu = document.getElementById('side-menu');
+            const closeMenu = document.getElementById('close-menu');
+            menuToggle.addEventListener('click', () => sideMenu.classList.toggle('active'));
+            closeMenu.addEventListener('click', () => sideMenu.classList.remove('active'));
+            
+            // Charts
+            const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+            new Chart(revenueCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Day 1', 'Day 7', 'Day 14', 'Day 21', 'Day 30'],
+                    datasets: [{
+                        label: 'Revenue',
+                        data: [12000, 19000, 15000, 24000, 28000],
+                        borderColor: '#00d4ff',
+                        backgroundColor: 'rgba(0,212,255,0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+
+            const userCtx = document.getElementById('userChart').getContext('2d');
+            new Chart(userCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['New', 'Returning', 'Inactive'],
+                    datasets: [{
+                        data: [1200, 1800, 600],
+                        backgroundColor: ['#4ade80', '#00d4ff', '#ef4444']
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+        });
+    </script>
+</body>
+</html>

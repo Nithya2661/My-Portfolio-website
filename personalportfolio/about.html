@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Personal Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700
+              family=Inter:wght@300;400;500
+              family=Roboto:wght@400;500
+              display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Hamburger Button -->
+    <button id="menu-toggle" class="hamburger" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    <!-- Side Drawer Menu -->
+    <nav id="side-menu" class="side-menu">
+        <div class="menu-header">
+            <h3>Menu</h3>
+            <button id="close-menu" class="close-btn">&times;</button>
+        </div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    <!-- About Content - 3 project-card style boxes -->
+    <section class="about-section">
+        <div class="container">
+            <h1 class="section-title">About Me</h1>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="card-overlay"></div>
+                    <h3>1.Academic Interest</h3>
+                    <p>Interested in HTML, CSS, JavaScript, and Python with modern frameworks</p>
+                    <p>exploring advanced AI & ML through beginner-level projects.</p>
+                    <p>willing to learn modern and emerging technologies</p>
+                </div>
+                <div class="project-card">
+                    <div class="card-overlay"></div>
+                    <h3>2.Technical Skills</h3>
+                    <p>Web Development & Frontend Design</p>
+                    <p>Problem Solving</p>
+                    <p>Data Structures and
+                        Algorithms</p>
+                    <p>Python Programming</p>
+                </div>
+                <div class="project-card">
+                    <div class="card-overlay"></div>
+                    <h3>3. Strengths</h3>
+                    <p>Problem-solving and creative thinking.</p>
+                    <p>Consistent practice and improvement.</p>
+                    <p>Quick learner and adaptable.</p>
+                    <p>Strong teamwork and communication skills.</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem;"><a href="projects.html" class="cta-btn">Projects</a>
+            </div>
+        </div>
+    </section>
+    <script>
+        // About Page Interactive Buttons       
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            // Menu toggle
+            const menuToggle = document.getElementById('menu-toggle');
+            const sideMenu = document.getElementById('side-menu');
+            const closeMenu = document.getElementById('close-menu');
+
+            menuToggle.addEventListener('click', () => sideMenu.classList.toggle('active'));
+            closeMenu.addEventListener('click', () => sideMenu.classList.remove('active'));
+
+            // Toggle Buttons Functionality        
+            const toggleBtns = document.querySelectorAll('.toggle-btn');
+            const dropdowns = document.querySelectorAll('.dropdown-box');
+
+            toggleBtns.forEach(btn => btn.addEventListener('click', function () {
+
+                // Remove active from all                 
+                toggleBtns.forEach(b => b.classList.remove('active'));
+                dropdowns.forEach(d => d.classList.remove('active'));
+
+                // Add active to clicked       
+                this.classList.add('active');
+                const targetId = this.dataset.target;
+                document.getElementById(targetId).classList.add('active');
+
+            }));
+
+        });
+    </script>
+
+</html>

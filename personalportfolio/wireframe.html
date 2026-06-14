@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Wireframe</title>
+    <style>
+        body { font-family: Arial; margin: 20px; background: #f0f0f0; }
+        .page { border: 2px dashed #333; margin: 20px 0; padding: 20px; page-break-after: always; }
+        .page h2 { text-align: center; }
+        .box { border: 2px solid #666; margin: 10px; padding: 10px; background: white; position: relative; }
+        .box::before { content: attr(data-label); position: absolute; top: -10px; background: #333; color: white; padding: 0 5px; font-size: 12px; }
+        .flex { display: flex; gap: 10px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+        .hamburger { width: 30px; height: 30px; background: #ccc; }
+        @media (max-width: 768px) { .flex { flex-direction: column; } }
+    </style>
+</head>
+<body>
+    <h1>Portfolio Wireframe (PPT Style Layouts)</h1>
+    
+    <div class="page">
+        <h2>Home Page</h2>
+        <div class="flex">
+            <div class="box" data-label="Profile Image" style="width: 200px; height: 200px; border-radius: 50%;"></div>
+            <div>
+                <div class="box" data-label="Heading: Welcome to My Personal Portfolio"></div>
+                <div class="box" data-label="Name"></div>
+                <div class="box" data-label="Role"></div>
+                <div class="box" data-label="Short Bio"></div>
+                <div class="box" data-label="CTA Button"></div>
+            </div>
+        </div>
+        <div class="box" data-label="Hamburger Menu Trigger" style="position: fixed; top: 20px; right: 20px;"></div>
+    </div>
+    
+    <div class="page">
+        <h2>About Page</h2>
+        <div class="box" data-label="Introduction Text"></div>
+        <div class="box" data-label="Skills Progress Bars" style="height: 20px;"></div>
+        <div class="box" data-label="Strengths/Interests Cards" class="grid"></div>
+    </div>
+    
+    <div class="page">
+        <h2>Projects Page</h2>
+        <div class="grid">
+            <div class="box" data-label="Project Card 1&#10;Title&#10;Desc&#10;Button"></div>
+            <div class="box" data-label="Project Card 2"></div>
+            <div class="box" data-label="Project Card 3"></div>
+            <div class="box" data-label="Project Card 4"></div>
+        </div>
+    </div>
+    
+    <div class="page">
+        <h2>Contact Page</h2>
+        <div>
+            <div class="box" data-label="Name Input"></div>
+            <div class="box" data-label="Email Input"></div>
+            <div class="box" data-label="Message Box" style="height: 100px;"></div>
+            <div class="box" data-label="Submit Button"></div>
+        </div>
+        <div class="flex">
+            <div class="box" data-label="Social Icon 1"></div>
+            <div class="box" data-label="Social Icon 2"></div>
+            <div class="box" data-label="Social Icon 3"></div>
+        </div>
+    </div>
+</body>
+</html>
+
